@@ -39,15 +39,16 @@ class Controller(val fragment: VideojuegosFragment) {
     }
 
     /*
-    Creamos el adaptador y se lo enchufamos al RecyclerView del fragmento.
-    Le pasamos la lista y la funcion que tiene que ejecutar cuando pulsen la papelera:
-    "pos -> delVideojuego(pos)" es decir, cuando nos avisen con una posicion, llamamos a delVideojuego
-     */
+Creamos el adaptador y le pasamos la lista y las dos funciones:
+una para cuando pulsen la papelera y otra para cuando pulsen el lapiz
+ */
 
     fun setAdapter() {
-        adapterVideojuego = AdapterVideojuego(listaVideojuegos) { pos ->
-            delVideojuego(pos);
-        };
+        adapterVideojuego = AdapterVideojuego(
+            listaVideojuegos,
+            { pos -> delVideojuego(pos) },
+            { pos -> updateVideojuego(pos) }
+        );
         fragment.binding.recyclerViewVideojuegos.adapter = adapterVideojuego;
     }
 
@@ -68,6 +69,8 @@ class Controller(val fragment: VideojuegosFragment) {
 
     private fun okOnBorrarVideojuego(posicion: Int) {
 
+
+
         //Quitamos el videojuego de la lista
         listaVideojuegos.removeAt(posicion);
 
@@ -77,4 +80,12 @@ class Controller(val fragment: VideojuegosFragment) {
         //Los Toast necesitan el contexto del Activity, por eso usamos requireContext()
         Toast.makeText(fragment.requireContext(), "Videojuego borrado", Toast.LENGTH_SHORT).show();
     }
+
+    //Han pulsado el lapiz. De momento solo avisamos, en el siguiente paso abrira el dialogo de editar
+
+    private fun updateVideojuego(posicion: Int) {
+        Toast.makeText(fragment.requireContext(), "Editar ${listaVideojuegos[posicion].nombre}", Toast.LENGTH_SHORT).show();
+    }
+
+
 }

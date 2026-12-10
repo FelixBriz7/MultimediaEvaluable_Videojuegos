@@ -18,7 +18,8 @@ El ViewHolder no sabe borrar, solo avisa: "han pulsado la papelera en esta posic
 
 class ViewHVideojuego(
     var binding: ItemVideojuegoBinding,
-    var deleteOnClick: (Int) -> Unit
+    var deleteOnClick: (Int) -> Unit,
+    var updateOnClick: (Int) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
     //Metodo que pinta los datos del videojuego en cada TextView de la tarjeta
@@ -62,7 +63,20 @@ class ViewHVideojuego(
 
                 //Avisamos hacia fuera de que quieren borrar el juego de esta posicion
                 deleteOnClick(posicion);
+
+
+
             }
         }
+
+        //Boton lapiz, igual que la papelera pero avisa de que quieren editar
+
+        binding.buttonItemEditar.setOnClickListener {
+            val posicion = bindingAdapterPosition;
+            if (posicion != RecyclerView.NO_POSITION) {
+                updateOnClick(posicion);
+            }
+        }
+
     }
 }

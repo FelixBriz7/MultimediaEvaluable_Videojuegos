@@ -3,7 +3,8 @@ package com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter
 import androidx.recyclerview.widget.RecyclerView
 import com.evaluable.multimediaevaluable_videojuego.databinding.ItemVideojuegoBinding
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
-
+import com.bumptech.glide.Glide
+import com.evaluable.multimediaevaluable_videojuego.R
 /*
 El ViewHolder: recibe una tarjeta ya creada (binding)
 y lo unico que hace es meterle dentro los datos de un videojuego.
@@ -31,6 +32,13 @@ class ViewHVideojuego(
         binding.textViewItemPlataforma.text = "Plataforma: ${videojuego.plataforma}";
         binding.textViewItemGenero.text = "Genero: ${videojuego.genero}";
         binding.textViewItemAnio.text = "Año: ${videojuego.anio}";
+        //Cargamos la imagen desde el enlace con Glide. Si no hay enlace o falla, sale el mando
+        Glide.with(itemView.context)
+            .load(videojuego.imagen)
+            .placeholder(R.drawable.ic_videojuego)
+            .error(R.drawable.ic_videojuego)
+            .centerCrop()
+            .into(binding.imageViewItemVideojuego);
 
         //Preparamos los botones de la tarjeta
         setOnClickListener();

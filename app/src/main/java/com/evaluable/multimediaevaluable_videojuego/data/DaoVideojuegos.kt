@@ -30,7 +30,25 @@ class DaoVideojuegos private constructor() : InterfaceDao {
         }
     }
 
-    //Devuelve la lista de videojuegos que tiene guardada el Repository
+    //Devuelve la lista de videojuegos que tiene guardada el Repository (la misma, no una copia)
 
-    override fun getVideojuegos(): List<Videojuego> = Repository.listaVideojuegos;
+    override fun getVideojuegos(): MutableList<Videojuego> = Repository.listaVideojuegos;
+
+    //Añade el videojuego al final de la lista
+
+    override fun addVideojuego(videojuego: Videojuego) {
+        Repository.listaVideojuegos.add(videojuego);
+    }
+
+    //Cambia el videojuego de esa posicion por el editado
+
+    override fun updateVideojuego(posicion: Int, videojuego: Videojuego) {
+        Repository.listaVideojuegos[posicion] = videojuego;
+    }
+
+    //Borra el videojuego de esa posicion
+
+    override fun deleteVideojuego(posicion: Int) {
+        Repository.listaVideojuegos.removeAt(posicion);
+    }
 }

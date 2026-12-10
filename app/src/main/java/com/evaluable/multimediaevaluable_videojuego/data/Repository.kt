@@ -7,14 +7,9 @@ Repository es nuestro "almacen" de datos en memoria.
 Al ser un object, solo existe UNO en toda la app, es decir, todos los que pidan
 datos van al mismo almacen y ven los mismos videojuegos.
 
-De momento los datos estan escritos a mano dentro del codigo; mas adelante
-(en otras versiones) vendran de una base de datos o de internet
  */
 
 object Repository {
-
-    //Lista con los videojuegos que salen al abrir la app.
-    //Cada linea es una ficha: nombre, plataforma, genero y año
 
     val listaVideojuegos: List<Videojuego> = listOf(
         Videojuego("The Legend of Zelda: Tears of the Kingdom", "Nintendo Switch", "Aventura", 2023),

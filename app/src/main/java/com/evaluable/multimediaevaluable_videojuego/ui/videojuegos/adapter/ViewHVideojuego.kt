@@ -5,13 +5,13 @@ import com.evaluable.multimediaevaluable_videojuego.databinding.ItemVideojuegoBi
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
 
 /*
-El ViewHolder es como un "marco de foto": recibe una tarjeta ya creada (binding)
+El ViewHolder: recibe una tarjeta ya creada (binding)
 y lo unico que hace es meterle dentro los datos de un videojuego.
 
 Cuando hacemos scroll, el RecyclerView no crea tarjetas nuevas sin parar, sino que
 reutiliza los marcos que ya no se ven y solo les cambia la foto. Es decir, ahorra memoria.
 
-deleteOnClick es una funcion que nos pasan desde fuera (igual que en el ejemplo del profesor).
+deleteOnClick es una funcion que nos pasan desde fuera.
 El ViewHolder no sabe borrar, solo avisa: "han pulsado la papelera en esta posicion"
  */
 
@@ -45,8 +45,7 @@ class ViewHVideojuego(
             /*
             bindingAdapterPosition nos dice que posicion de la lista ocupa ahora esta tarjeta.
             Comprobamos que no sea NO_POSITION, porque si el RecyclerView esta a mitad de
-            una actualizacion la posicion puede no ser valida, es decir, es como preguntarle
-            el numero de asiento a alguien que se esta cambiando de sitio
+            una actualizacion la posicion puede no ser valida
              */
 
             val posicion = bindingAdapterPosition;

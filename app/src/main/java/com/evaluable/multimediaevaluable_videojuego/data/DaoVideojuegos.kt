@@ -14,7 +14,7 @@ class DaoVideojuegos private constructor() : InterfaceDao {
 
     /*
     Aqui le decimos al programa que solo puede existir UN dependiente en toda la app.
-    El constructor es privado (private constructor), es decir, nadie desde fuera puede hacer
+    El constructor es privado, es decir, nadie desde fuera puede hacer
     DaoVideojuegos(), y la unica forma de usarlo es con DaoVideojuegos.myDao
      */
 

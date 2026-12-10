@@ -21,11 +21,9 @@ class DialogBorrarVideojuego(
     val onBorrarConfirmado: (Int) -> Unit
 ) : DialogFragment() {
 
-    //onCreateDialog es el metodo que construye el dialogo y lo devuelve ya montado
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
 
-        //El Builder es como un formulario donde vamos rellenando las partes del dialogo
         val builder = AlertDialog.Builder(requireContext());
 
         builder.setTitle("Borrar videojuego")
@@ -41,7 +39,6 @@ class DialogBorrarVideojuego(
                 dialog.dismiss();
             };
 
-        //Creamos el dialogo con todo lo que hemos rellenado
         return builder.create();
     }
 }

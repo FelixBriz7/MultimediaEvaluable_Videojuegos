@@ -8,7 +8,7 @@ import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.Videoju
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogBorrarVideojuego
 
 /*
-El Controller es el "jefe de obra" del listado: le pide los datos al DAO, crea el adaptador
+El Controller: le pide los datos al DAO, crea el adaptador
 y decide que pasa cuando el usuario pulsa algo. Es decir, el fragmento solo pone la pantalla
 y el Controller es el que piensa.
 
@@ -54,7 +54,7 @@ class Controller(val fragment: VideojuegosFragment) {
     /*
     Han pulsado la papelera. Antes de borrar mostramos el dialogo de confirmacion.
     Para lanzar un DialogFragment desde un fragmento necesitamos su parentFragmentManager,
-    que es el "encargado" de gestionar los fragmentos (igual que en el ejemplo del profesor)
+    que es el "encargado" de gestionar los fragmentos
      */
 
     private fun delVideojuego(posicion: Int) {

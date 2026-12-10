@@ -20,14 +20,12 @@ class AdapterVideojuego(
 ) : RecyclerView.Adapter<ViewHVideojuego>() {
 
     /*
-    Aqui le decimos al programa como crear una tarjeta nueva: inflamos item_videojuego.xml
+    Aqui le decimos al programa como crear una tarjeta nueva: inflamos
     con su clase Binding y se la damos al ViewHolder junto con la funcion de borrar.
-    Este metodo solo se llama las veces justas para llenar la pantalla
      */
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHVideojuego {
 
-        //El LayoutInflater es el que convierte el XML en una vista de verdad
         val layoutInflater = LayoutInflater.from(parent.context);
 
         //Inflamos la tarjeta (false = no la pegues todavia, ya lo hace el RecyclerView)

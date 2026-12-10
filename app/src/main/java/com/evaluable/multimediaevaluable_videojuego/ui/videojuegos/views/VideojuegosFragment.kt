@@ -11,22 +11,17 @@ import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.controller.Co
 
 /*
 Fragmento con el listado vertical de videojuegos.
-Un fragmento es como una "pieza de lego" de pantalla: la metemos dentro del MainActivity
-y mas adelante (con el menu o Navigation) la podremos cambiar por otra sin tocar el Activity
+La metemos dentro del MainActivity y mas adelante
+(con el menu o Navigation) la podremos cambiar por otra sin tocar el Activity
  */
 
 class VideojuegosFragment : Fragment() {
 
-    //Binding del fragmento, para acceder al RecyclerView sin findViewById
     lateinit var binding: FragmentVideojuegosBinding;
 
-    //El Controller que va a manejar el listado
     lateinit var controller: Controller;
 
-    /*
-    onCreateView es donde inflamos la vista del fragmento,
-    es decir, lo mismo que hace el setContentView en un Activity
-     */
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -47,10 +42,6 @@ class VideojuegosFragment : Fragment() {
         controller.setAdapter();
     }
 
-    /*
-    El LayoutManager decide COMO se colocan las tarjetas. LinearLayoutManager sin mas
-    las pone una debajo de otra (vertical). Necesita el contexto, por eso requireContext()
-     */
 
     private fun initRecyclerView() {
         binding.recyclerViewVideojuegos.layoutManager = LinearLayoutManager(requireContext());

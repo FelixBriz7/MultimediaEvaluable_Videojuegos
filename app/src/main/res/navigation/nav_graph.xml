@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/videojuegosFragment">
+
+    <fragment
+        android:id="@+id/videojuegosFragment"
+        android:name="com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragment"
+        android:label="Videojuegos"
+        tools:layout="@layout/fragment_videojuegos">
+
+        <action
+            android:id="@+id/action_videojuegosFragment_to_detalleVideojuegoFragment"
+            app:destination="@id/detalleVideojuegoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleVideojuegoFragment"
+        android:name="com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.DetalleVideojuegoFragment"
+        android:label="Detalle"
+        tools:layout="@layout/fragment_detalle_videojuego">
+
+        <argument
+            android:name="posicion"
+            app:argType="integer" />
+    </fragment>
+
+</navigation>

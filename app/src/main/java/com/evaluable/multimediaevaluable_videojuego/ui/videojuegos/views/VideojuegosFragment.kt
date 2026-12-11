@@ -40,7 +40,14 @@ class VideojuegosFragment : Fragment() {
         //Creamos el Controller pasandole este fragmento (this) y le pedimos que ponga el adaptador
         controller = Controller(this);
         controller.setAdapter();
+
+        //Boton "+": le pedimos al Controller que abra el dialogo de nuevo videojuego
+        binding.fabVideojuegosAdd.setOnClickListener {
+            controller.addVideojuego();
+        };
     }
+
+
 
 
     private fun initRecyclerView() {

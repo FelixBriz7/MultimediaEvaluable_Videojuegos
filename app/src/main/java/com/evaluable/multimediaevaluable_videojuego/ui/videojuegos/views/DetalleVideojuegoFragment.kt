@@ -8,6 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.model.GlideUrl
+import com.bumptech.glide.load.model.LazyHeaders
 import com.evaluable.multimediaevaluable_videojuego.R
 import com.evaluable.multimediaevaluable_videojuego.data.DaoVideojuegos
 import com.evaluable.multimediaevaluable_videojuego.databinding.FragmentDetalleVideojuegoBinding
@@ -66,12 +68,18 @@ class DetalleVideojuegoFragment : Fragment() {
         binding.textViewDetalleAnio.text = "Año: ${videojuego.anio}";
 
         /*
-        Cargamos la portada desde su enlace con Glide, igual que en la tarjeta.
-        Mientras carga se ve el mando (placeholder), y si el enlace falla
-        o esta vacio tambien se queda el mando (error)
+        Igual que en la tarjeta: Wikipedia no deja descargar imagenes a apps que no dicen
+        quienes son, asi que junto al enlace le mandamos un nombre (User-Agent).
+        Si el juego no tiene enlace, pasamos null y Glide pone directamente el mando
          */
+        val enlace = if (videojuego.imagen.isEmpty()) null else GlideUrl(
+            videojuego.imagen,
+            LazyHeaders.Builder().addHeader("User-Agent", "MultimediaEvaluableVideojuego/1.0 (Android)").build()
+        );
+
+        //Cargamos la portada con Glide. Mientras carga, o si falla, sale el mando
         Glide.with(this)
-            .load(videojuego.imagen)
+            .load(enlace)
             .placeholder(R.drawable.ic_videojuego)
             .error(R.drawable.ic_videojuego)
             .into(binding.imageViewDetalleImagen);

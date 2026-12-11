@@ -1,10 +1,11 @@
-package com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter
+package com.evaluable.multimediaevaluable_videojuego.ui.plataformas.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.evaluable.multimediaevaluable_videojuego.databinding.ItemVideojuegoBinding
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
+import com.evaluable.multimediaevaluable_videojuego.ui.plataformas.view.ViewHVideojuego
 
 /*
 El adaptador es el "puente" entre la lista de datos y el RecyclerView.

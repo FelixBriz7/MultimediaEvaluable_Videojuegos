@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.evaluable.multimediaevaluable_videojuego.databinding.ItemPlataformaBinding
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Plataforma
+import com.evaluable.multimediaevaluable_videojuego.ui.plataformas.view.ViewHPlataforma
 
 //Adaptador de las plataformas, igual que el de videojuegos pero sin funciones de borrar ni editar
 

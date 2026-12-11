@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.evaluable.multimediaevaluable_videojuego.databinding.ActivityLoginBinding
+import com.evaluable.multimediaevaluable_videojuego.ui.dialog.DialogRegistro
 
 class LoginActivity : AppCompatActivity() {
 
@@ -28,6 +29,11 @@ class LoginActivity : AppCompatActivity() {
 
         loginBinding.buttonLoginValidar.setOnClickListener {
             iniciarLogin();
+        }
+
+        //Boton de registro: abrimos el dialogo de registro
+        loginBinding.buttonLoginRegistro.setOnClickListener {
+            DialogRegistro().show(supportFragmentManager, "Registro");
         }
     }
 

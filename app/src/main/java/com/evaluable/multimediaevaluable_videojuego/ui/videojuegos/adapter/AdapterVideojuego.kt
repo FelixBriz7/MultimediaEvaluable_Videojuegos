@@ -17,7 +17,8 @@ El RecyclerView no sabe nada de videojuegos, asi que le va preguntando al adapta
 class AdapterVideojuego(
     var listaVideojuegos: MutableList<Videojuego>,
     var deleteOnClick: (Int) -> Unit,
-    var updateOnClick: (Int) -> Unit
+    var updateOnClick: (Int) -> Unit,
+    var detailOnClick: (Int) -> Unit
 ) : RecyclerView.Adapter<ViewHVideojuego>() {
 
     /*
@@ -32,8 +33,7 @@ class AdapterVideojuego(
         //Inflamos la tarjeta (false = no la pegues todavia, ya lo hace el RecyclerView)
         val binding = ItemVideojuegoBinding.inflate(layoutInflater, parent, false);
 
-        return ViewHVideojuego(binding, deleteOnClick, updateOnClick);
-    }
+        return ViewHVideojuego(binding, deleteOnClick, updateOnClick, detailOnClick);    }
 
     //Metemos los datos del videojuego de esa posicion dentro de la tarjeta
 

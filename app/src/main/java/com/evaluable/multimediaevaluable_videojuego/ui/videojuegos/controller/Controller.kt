@@ -7,7 +7,8 @@ import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter.Adapt
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragment
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogBorrarVideojuego
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogVideojuego
-
+import androidx.navigation.fragment.findNavController
+import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragmentDirections
 /*
 El Controller: le pide los datos al DAO, crea el adaptador
 y decide que pasa cuando el usuario pulsa algo. Es decir, el fragmento solo pone la pantalla
@@ -39,16 +40,19 @@ class Controller(val fragment: VideojuegosFragment) {
         listaVideojuegos = DaoVideojuegos.myDao.getVideojuegos();
     }
 
+
     /*
-Creamos el adaptador y le pasamos la lista y las dos funciones:
-una para cuando pulsen la papelera y otra para cuando pulsen el lapiz
+Creamos el adaptador y le pasamos la lista y las tres funciones:
+una para cuando pulsen la papelera, otra para el lapiz
+y otra para cuando pulsen la tarjeta (ver el detalle)
  */
 
     fun setAdapter() {
         adapterVideojuego = AdapterVideojuego(
             listaVideojuegos,
             { pos -> delVideojuego(pos) },
-            { pos -> updateVideojuego(pos) }
+            { pos -> updateVideojuego(pos) },
+            { pos -> verDetalle(pos) }
         );
         fragment.binding.recyclerViewVideojuegos.adapter = adapterVideojuego;
     }
@@ -147,6 +151,19 @@ una para cuando pulsen la papelera y otra para cuando pulsen el lapiz
         //Avisamos de que se ha guardado el cambio
         Toast.makeText(fragment.requireContext(), "Videojuego editado", Toast.LENGTH_SHORT).show();
     }
+
+
+    /*
+    Han pulsado una tarjeta. VideojuegosFragmentDirections lo genera Safe Args a partir
+    de la accion del nav_graph, y le pasamos la posicion como argumento.
+    findNavController() es el que se encarga de cambiar de pantalla
+     */
+
+    private fun verDetalle(posicion: Int) {
+        val action = VideojuegosFragmentDirections.actionVideojuegosFragmentToDetalleVideojuegoFragment(posicion);
+        fragment.findNavController().navigate(action);
+    }
+
 }
 
 

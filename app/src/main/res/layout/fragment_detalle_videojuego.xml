@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/imageView_detalle_imagen"
+        android:layout_width="160dp"
+        android:layout_height="200dp"
+        android:contentDescription="Portada del videojuego"
+        android:src="@drawable/ic_videojuego" />
+
+    <TextView
+        android:id="@+id/textView_detalle_nombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textColor="#000000"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        tools:text="Nombre del juego" />
+
+    <TextView
+        android:id="@+id/textView_detalle_plataforma"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="#3F51B5"
+        android:textSize="18sp"
+        tools:text="Plataforma" />
+
+    <TextView
+        android:id="@+id/textView_detalle_genero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#555555"
+        android:textSize="18sp"
+        tools:text="Genero" />
+
+    <TextView
+        android:id="@+id/textView_detalle_anio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#555555"
+        android:textSize="18sp"
+        tools:text="Año" />
+
+    <Button
+        android:id="@+id/button_detalle_volver"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Volver" />
+
+</LinearLayout>

@@ -52,7 +52,7 @@ class ViewHVideojuego(
         //timeout: le damos 15 segundos para descargarla (por defecto solo espera 2,5 y en wifis lentas no llega)
         Glide.with(itemView.context)
             .load(enlace)
-            .timeout(15000)
+            .timeout(2500)
             .placeholder(R.drawable.ic_videojuego)
             .error(R.drawable.ic_videojuego)
             .centerCrop()

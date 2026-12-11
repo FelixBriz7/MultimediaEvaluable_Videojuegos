@@ -80,7 +80,7 @@ class DetalleVideojuegoFragment : Fragment() {
         //Cargamos la portada con Glide, dandole 15 segundos para descargarla igual que en la tarjeta
         Glide.with(this)
             .load(enlace)
-            .timeout(15000)
+            .timeout(2500)
             .placeholder(R.drawable.ic_videojuego)
             .error(R.drawable.ic_videojuego)
             .into(binding.imageViewDetalleImagen);

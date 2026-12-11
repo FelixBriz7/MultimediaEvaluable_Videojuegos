@@ -12,6 +12,24 @@ La app tiene un login y, al entrar, un listado de videojuegos. En cada versión 
 - Recursos del profesor **base-proyecto-crud** (https://github.com/srodenas/base-proyecto-crud).
 - Mi repositorio anterior **Login_y_CardView** (login de la versión 1.0).
 
+## Versión 1.2
+
+En esta versión he completado el CRUD (alta, edición y borrado), he añadido un segundo listado de plataformas, el registro en el login y la navegación con Navigation component.
+
+Primero preparé los datos para poder modificarlos. La lista del **Repository** ahora es una `MutableList`, y en **InterfaceDao** añadí los métodos `addVideojuego()`, `updateVideojuego()` y `deleteVideojuego()`, que **DaoVideojuegos** implementa. El Controller ya no toca la lista directamente: todo lo hace a través del DAO.
+
+Para mostrarla usé la librería **Glide**, que descarga la imagen desde el enlace con un tiempo máximo de espera de 2,5 segundos (`timeout()`). Añadí el permiso de Internet en el Manifest y, mientras carga o si falla, se ve el icono del mando.
+
+En cada tarjeta añadí un botón de editar (el lápiz) al lado de la papelera. Para crear y editar hice un solo diálogo, **DialogVideojuego**: si le paso `null` sale vacío para crear un juego nuevo, y si le paso un videojuego sale con sus datos para editarlo. Antes de guardar comprueba que estén rellenos el nombre, la plataforma, el género y el año. Para crear añadí un botón "+" (FloatingActionButton) en el fragmento de videojuegos. Después de cada cambio, el Controller avisa al adaptador solo de la tarjeta que ha cambiado (`notifyItemInserted`, `notifyItemChanged` y `notifyItemRemoved`).
+
+Luego hice el listado horizontal de plataformas. Creé la clase **Plataforma** (nombre y fabricante), su lista en el Repository, **InterfaceDaoPlataformas** y **DaoPlataformas**. Este listado tiene su propia tarjeta, su adaptador (**AdapterPlataforma** y **ViewHPlataforma**) y su fragmento (**PlataformasFragment**), con un `LinearLayoutManager` en horizontal. Como solo sirve para consultar, no tiene botones.
+
+En el **MainActivity** puse los dos listados, cada uno en su FragmentContainerView, dentro de un LinearLayout vertical. Con `layout_weight` reparto el alto: plataformas arriba con peso 1 (el 20%) y videojuegos abajo con peso 4 (el 80%).
+
+En el login añadí el botón "¿No tienes cuenta? Regístrate", que abre **DialogRegistro**. Pide usuario, email y contraseña, pero de momento no guarda nada: solo informa con un Toast. El registro de verdad llegará con Firebase en la versión 1.3.
+
+Por último añadí **Navigation component**. En el Gradle puse las librerías de Navigation y el plugin **Safe Args**. Creé el `nav_graph` con dos destinos: el listado de videojuegos, que es la pantalla de inicio, y la nueva pantalla **DetalleVideojuegoFragment**, que recibe como argumento la posición del juego. En el MainActivity, el contenedor de videojuegos pasó a ser un **NavHostFragment** que carga ese grafo. Al pulsar una tarjeta, el Controller navega al detalle con `VideojuegosFragmentDirections`, y el detalle recoge la posición con `navArgs()`. El detalle muestra la portada y los datos del juego, y con el botón Volver (o el botón atrás del móvil) se vuelve al listado con `navigateUp()`.
+
 ## Versión 1.1
 
 En esta versión he puesto el listado de videojuegos con un RecyclerView y la opción de borrar.

@@ -1,6 +1,10 @@
 package com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter
 
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.model.GlideUrl
+import com.bumptech.glide.load.model.LazyHeaders
+import com.evaluable.multimediaevaluable_videojuego.R
 import com.evaluable.multimediaevaluable_videojuego.databinding.ItemVideojuegoBinding
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
 
@@ -17,7 +21,9 @@ El ViewHolder no sabe borrar, solo avisa: "han pulsado la papelera en esta posic
 
 class ViewHVideojuego(
     var binding: ItemVideojuegoBinding,
-    var deleteOnClick: (Int) -> Unit
+    var deleteOnClick: (Int) -> Unit,
+    var updateOnClick: (Int) -> Unit,
+    var detailOnClick: (Int) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
     //Metodo que pinta los datos del videojuego en cada TextView de la tarjeta
@@ -31,6 +37,26 @@ class ViewHVideojuego(
         binding.textViewItemPlataforma.text = "Plataforma: ${videojuego.plataforma}";
         binding.textViewItemGenero.text = "Genero: ${videojuego.genero}";
         binding.textViewItemAnio.text = "Año: ${videojuego.anio}";
+
+        /*
+        Wikipedia no deja descargar imagenes a apps que no dicen quienes son,
+        asi que junto al enlace le mandamos un nombre (User-Agent).
+        Si el juego no tiene enlace, pasamos null y Glide pone directamente el mando
+         */
+        val enlace = if (videojuego.imagen.isEmpty()) null else GlideUrl(
+            videojuego.imagen,
+            LazyHeaders.Builder().addHeader("User-Agent", "MultimediaEvaluableVideojuego/1.0 (Android)").build()
+        );
+
+        //Cargamos la imagen con Glide. Mientras carga, o si falla, sale el mando.
+        //timeout: le damos 15 segundos para descargarla (por defecto solo espera 2,5 y en wifis lentas no llega)
+        Glide.with(itemView.context)
+            .load(enlace)
+            .timeout(2500)
+            .placeholder(R.drawable.ic_videojuego)
+            .error(R.drawable.ic_videojuego)
+            .centerCrop()
+            .into(binding.imageViewItemVideojuego);
 
         //Preparamos los botones de la tarjeta
         setOnClickListener();
@@ -54,6 +80,24 @@ class ViewHVideojuego(
 
                 //Avisamos hacia fuera de que quieren borrar el juego de esta posicion
                 deleteOnClick(posicion);
+            }
+        }
+
+        //Boton lapiz, igual que la papelera pero avisa de que quieren editar
+
+        binding.buttonItemEditar.setOnClickListener {
+            val posicion = bindingAdapterPosition;
+            if (posicion != RecyclerView.NO_POSITION) {
+                updateOnClick(posicion);
+            }
+        }
+
+        //Pulsar en cualquier parte de la tarjeta: avisamos de que quieren ver el detalle
+
+        binding.root.setOnClickListener {
+            val posicion = bindingAdapterPosition;
+            if (posicion != RecyclerView.NO_POSITION) {
+                detailOnClick(posicion);
             }
         }
     }

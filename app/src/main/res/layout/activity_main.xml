@@ -21,14 +21,32 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentContainer_videojuegos"
-        android:name="com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragment"
+    <LinearLayout
+        android:id="@+id/linearLayout_main_listados"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView_main_bienvenida" />
+        app:layout_constraintTop_toBottomOf="@id/textView_main_bienvenida">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragmentContainer_plataformas"
+            android:name="com.evaluable.multimediaevaluable_videojuego.ui.plataformas.views.PlataformasFragment"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragmentContainer_videojuegos"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="4"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/nav_graph" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

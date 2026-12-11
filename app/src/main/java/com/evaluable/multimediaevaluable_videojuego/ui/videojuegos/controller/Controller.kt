@@ -6,6 +6,7 @@ import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter.AdapterVideojuego
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragment
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogBorrarVideojuego
+import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogVideojuego
 
 /*
 El Controller: le pide los datos al DAO, crea el adaptador

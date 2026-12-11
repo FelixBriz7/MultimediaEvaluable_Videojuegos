@@ -3,7 +3,7 @@ package com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.controller
 import android.widget.Toast
 import com.evaluable.multimediaevaluable_videojuego.data.DaoVideojuegos
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
-import com.evaluable.multimediaevaluable_videojuego.ui.plataformas.adapter.AdapterVideojuego
+import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.adapter.AdapterVideojuego
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.VideojuegosFragment
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogBorrarVideojuego
 import com.evaluable.multimediaevaluable_videojuego.ui.videojuegos.views.dialog.DialogVideojuego

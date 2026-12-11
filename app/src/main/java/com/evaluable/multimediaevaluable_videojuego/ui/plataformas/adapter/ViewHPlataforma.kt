@@ -1,4 +1,4 @@
-package com.evaluable.multimediaevaluable_videojuego.ui.plataformas.view
+package com.evaluable.multimediaevaluable_videojuego.ui.plataformas.adapter
 
 import androidx.recyclerview.widget.RecyclerView
 import com.evaluable.multimediaevaluable_videojuego.databinding.ItemPlataformaBinding

@@ -48,9 +48,11 @@ class ViewHVideojuego(
             LazyHeaders.Builder().addHeader("User-Agent", "MultimediaEvaluableVideojuego/1.0 (Android)").build()
         );
 
-        //Cargamos la imagen con Glide. Mientras carga, o si falla, sale el mando
+        //Cargamos la imagen con Glide. Mientras carga, o si falla, sale el mando.
+        //timeout: le damos 15 segundos para descargarla (por defecto solo espera 2,5 y en wifis lentas no llega)
         Glide.with(itemView.context)
             .load(enlace)
+            .timeout(15000)
             .placeholder(R.drawable.ic_videojuego)
             .error(R.drawable.ic_videojuego)
             .centerCrop()

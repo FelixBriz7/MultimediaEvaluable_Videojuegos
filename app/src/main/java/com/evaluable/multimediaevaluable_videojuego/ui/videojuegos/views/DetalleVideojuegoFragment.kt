@@ -77,9 +77,10 @@ class DetalleVideojuegoFragment : Fragment() {
             LazyHeaders.Builder().addHeader("User-Agent", "MultimediaEvaluableVideojuego/1.0 (Android)").build()
         );
 
-        //Cargamos la portada con Glide. Mientras carga, o si falla, sale el mando
+        //Cargamos la portada con Glide, dandole 15 segundos para descargarla igual que en la tarjeta
         Glide.with(this)
             .load(enlace)
+            .timeout(15000)
             .placeholder(R.drawable.ic_videojuego)
             .error(R.drawable.ic_videojuego)
             .into(binding.imageViewDetalleImagen);

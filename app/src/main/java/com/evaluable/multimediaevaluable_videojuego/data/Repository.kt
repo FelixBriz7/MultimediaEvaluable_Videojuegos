@@ -1,5 +1,6 @@
 package com.evaluable.multimediaevaluable_videojuego.data
 
+import com.evaluable.multimediaevaluable_videojuego.domain.models.Plataforma
 import com.evaluable.multimediaevaluable_videojuego.domain.models.Videojuego
 
 /*
@@ -21,4 +22,16 @@ object Repository {
         Videojuego("Elden Ring", "PC", "Rol", 2022, "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg"),
         Videojuego("Forza Horizon 5", "Xbox Series X", "Carreras", 2021, "https://upload.wikimedia.org/wikipedia/en/8/86/Forza_Horizon_5_cover_art.jpg")
     );
+
+
+
+    //Lista de plataformas para el listado horizontal de arriba
+    val listaPlataformas: MutableList<Plataforma> = mutableListOf(
+        Plataforma("Nintendo Switch", "Nintendo"),
+        Plataforma("PS5", "Sony"),
+        Plataforma("Xbox Series X", "Microsoft"),
+        Plataforma("PC", "Varios fabricantes"),
+        Plataforma("Steam Deck", "Valve")
+    );
+
 }

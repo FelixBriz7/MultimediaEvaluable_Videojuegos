@@ -35,7 +35,7 @@ class Controller(val fragment: VideojuegosFragment) {
      */
 
     private fun initData() {
-        listaVideojuegos = DaoVideojuegos.myDao.getVideojuegos().toMutableList();
+        listaVideojuegos = DaoVideojuegos.myDao.getVideojuegos();
     }
 
     /*
@@ -71,8 +71,8 @@ una para cuando pulsen la papelera y otra para cuando pulsen el lapiz
 
 
 
-        //Quitamos el videojuego de la lista
-        listaVideojuegos.removeAt(posicion);
+        //Le pedimos al DAO que lo quite de la lista
+        DaoVideojuegos.myDao.deleteVideojuego(posicion);
 
         //Avisamos al adaptador SOLO de la posicion borrada, asi no repinta toda la lista
         adapterVideojuego.notifyItemRemoved(posicion);
@@ -81,11 +81,72 @@ una para cuando pulsen la papelera y otra para cuando pulsen el lapiz
         Toast.makeText(fragment.requireContext(), "Videojuego borrado", Toast.LENGTH_SHORT).show();
     }
 
-    //Han pulsado el lapiz. De momento solo avisamos, en el siguiente paso abrira el dialogo de editar
 
-    private fun updateVideojuego(posicion: Int) {
-        Toast.makeText(fragment.requireContext(), "Editar ${listaVideojuegos[posicion].nombre}", Toast.LENGTH_SHORT).show();
+
+    /*
+    Han pulsado el boton "+". Abrimos el dialogo de videojuego pasandole null,
+    es decir, no hay ningun juego que editar, asi que el dialogo sale con los campos vacios.
+    Cuando el usuario pulse Aceptar, el dialogo nos devuelve el juego nuevo ("nuevo")
+    y se lo pasamos a okOnNuevoVideojuego para que lo guarde
+     */
+
+    fun addVideojuego() {
+        val dialog = DialogVideojuego(null) { nuevo ->
+            okOnNuevoVideojuego(nuevo);
+        };
+
+        //Mostramos el dialogo con el parentFragmentManager, igual que el de borrar
+        dialog.show(fragment.parentFragmentManager, "Nuevo videojuego");
     }
 
+    //El usuario ha rellenado el dialogo y ha pulsado Aceptar
 
+    private fun okOnNuevoVideojuego(videojuego: Videojuego) {
+
+        //Le pedimos al DAO que lo añada al final de la lista
+        DaoVideojuegos.myDao.addVideojuego(videojuego);
+
+        /*
+        El nuevo juego esta en la ultima posicion, que es el tamaño de la lista menos 1
+        (porque las posiciones empiezan en 0). Avisamos al adaptador de que hay una tarjeta
+        nueva en esa posicion para que la pinte
+         */
+        adapterVideojuego.notifyItemInserted(listaVideojuegos.size - 1);
+
+        //Bajamos el RecyclerView hasta el final para que el usuario vea el juego que ha añadido
+        fragment.binding.recyclerViewVideojuegos.scrollToPosition(listaVideojuegos.size - 1);
+
+        //Avisamos de que se ha guardado
+        Toast.makeText(fragment.requireContext(), "Videojuego añadido", Toast.LENGTH_SHORT).show();
+    }
+
+    /*
+    Han pulsado el lapiz. Usamos el mismo dialogo que para crear, pero esta vez le pasamos
+    el videojuego de esa posicion, asi el dialogo sale con sus datos ya escritos.
+    Cuando pulse Aceptar nos devuelve el juego cambiado editado
+     */
+
+    private fun updateVideojuego(posicion: Int) {
+        val dialog = DialogVideojuego(listaVideojuegos[posicion]) { editado ->
+            okOnEditarVideojuego(posicion, editado);
+        };
+        dialog.show(fragment.parentFragmentManager, "Editar videojuego");
+    }
+
+    //El usuario ha cambiado los datos y ha pulsado Aceptar
+
+    private fun okOnEditarVideojuego(posicion: Int, videojuego: Videojuego) {
+
+        //Le pedimos al DAO que cambie el juego de esa posicion por el editado
+        DaoVideojuegos.myDao.updateVideojuego(posicion, videojuego);
+
+        //Avisamos al adaptador de que SOLO ha cambiado esa tarjeta, asi solo repinta esa
+        adapterVideojuego.notifyItemChanged(posicion);
+
+        //Avisamos de que se ha guardado el cambio
+        Toast.makeText(fragment.requireContext(), "Videojuego editado", Toast.LENGTH_SHORT).show();
+    }
 }
+
+
+
